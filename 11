@@ -1,0 +1,39 @@
+-- PERFORMANCE STRESS TEST
+-- Use ONLY in Roblox Studio on your own place
+
+local RunService = game:GetService("RunService")
+if not RunService:IsStudio() then
+	warn("This script is for Studio testing only.")
+	return
+end
+
+local PART_COUNT = 1000      -- increase slowly
+local SPAWN_DELAY = 0.01    -- lower = more stress
+local parts = {}
+
+print("Starting stress test...")
+
+for i = 1, PART_COUNT do
+	local p = Instance.new("Part")
+	p.Size = Vector3.new(4, 4, 4)
+	p.Position = Vector3.new(
+		math.random(-200, 200),
+		math.random(20, 100),
+		math.random(-200, 200)
+	)
+	p.Anchored = true
+	p.Parent = workspace
+	table.insert(parts, p)
+
+	task.wait(SPAWN_DELAY)
+end
+
+print("Stress test complete. Parts:", #parts)
+
+-- Cleanup after 30 seconds
+task.delay(30, function()
+	for _, p in ipairs(parts) do
+		if p then p:Destroy() end
+	end
+	print("Stress test cleaned up.")
+end)
